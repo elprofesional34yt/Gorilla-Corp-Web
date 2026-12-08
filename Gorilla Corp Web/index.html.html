@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GORILLA CORP | Saga Oficial de SandroVR</title>
+    <link rel="icon" type="image/png" href="GCorp Icon.png">
+    <link rel="apple-touch-icon" href="GCorp Icon.png">
+    <!-- Tipografía estilo Gorilla Tag (pixel / arcade geométrica con respaldo @font-face local) -->
+    <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Chakra+Petch:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Si descargas el archivo .ttf de FontStruct (https://fontstruct.com/fontstructions/show/2322110/gorilla-tag-font)
+           y lo guardas junto a index.html como 'gorilla-tag-font.ttf', se cargará automáticamente */
+        @font-face {
+            font-family: 'GorillaTagFont';
+            src: local('Gorilla Tag Font'),
+                 url('gorilla-tag-font.ttf') format('truetype'),
+                 url('GorillaTagFont.ttf') format('truetype');
+            font-display: swap;
+        }
+
+        :root {
+            --bg-dark: #100e14;
+            --bg-card: #191622;
+            --bg-panel: #242031;
+            --accent-gold: #ffd166;
+            --accent-gray: #9ca3af;
+            --accent-purple: #9d4edd;
+            --accent-pink: #ff4da6;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --font-display: 'GorillaTagFont', 'Silkscreen', monospace;
+            --font-body: 'Chakra Petch', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(157, 78, 221, 0.18) 0%, transparent 42%),
+                radial-gradient(circle at 88% 25%, rgba(255, 77, 166, 0.15) 0%, transparent 42%),
+                radial-gradient(circle at 50% 88%, rgba(255, 209, 102, 0.1) 0%, transparent 45%);
+        }
+
+        /* HEADER & NAVEGACIÓN */
+        header {
+            background: rgba(16, 14, 20, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid rgba(157, 78, 221, 0.45);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 0.9rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 209, 102, 0.4);
+            background: #000;
+            padding: 3px;
+            box-shadow: 0 0 12px rgba(255, 77, 166, 0.35);
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.45rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--accent-gold);
+            text-shadow: 0 0 12px rgba(255, 209, 102, 0.45);
+        }
+
+        .logo span {
+            color: var(--accent-pink);
+            text-shadow: 0 0 12px rgba(255, 77, 166, 0.55);
+        }
+
+        nav {
+            display: flex;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: var(--bg-panel);
+            color: var(--accent-gray);
+            border: 1px solid rgba(156, 163, 175, 0.28);
+            padding: 0.6rem 1.05rem;
+            font-family: var(--font-display);
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.25s ease;
+            text-transform: uppercase;
+        }
+
+        .nav-btn:hover {
+            color: #fff;
+            border-color: var(--accent-pink);
+            box-shadow: 0 0 12px rgba(255, 77, 166, 0.35);
+        }
+
+        .nav-btn.intro-btn.active {
+            background: linear-gradient(135deg, var(--accent-pink), #db2777);
+            color: #fff;
+            border-color: var(--accent-pink);
+            box-shadow: 0 0 15px rgba(255, 77, 166, 0.5);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, var(--accent-gold), #f59e0b);
+            color: #100e14;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 15px rgba(255, 209, 102, 0.45);
+        }
+
+        .nav-btn.ep3-btn.active {
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple));
+            color: #fff;
+            border-color: var(--accent-pink);
+            box-shadow: 0 0 15px rgba(255, 77, 166, 0.55);
+        }
+
+        .nav-btn.credits-btn.active {
+            background: linear-gradient(135deg, var(--accent-purple), #6d28d9);
+            color: var(--accent-gold);
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 15px rgba(157, 78, 221, 0.55);
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        main {
+            max-width: 1120px;
+            margin: 2.2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* SECCIONES */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* SECCIÓN DE INTRODUCCIÓN */
+        .intro-hero {
+            background: linear-gradient(145deg, rgba(25, 22, 34, 0.96), rgba(36, 32, 49, 0.9));
+            border: 2px solid rgba(157, 78, 221, 0.45);
+            border-radius: 16px;
+            padding: 2.4rem 2rem;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+            margin-bottom: 1.8rem;
+        }
+
+        .intro-tag {
+            display: inline-block;
+            font-family: var(--font-display);
+            font-size: 0.75rem;
+            color: var(--accent-pink);
+            background: rgba(255, 77, 166, 0.14);
+            border: 1px solid rgba(255, 77, 166, 0.45);
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .intro-hero h1 {
+            font-family: var(--font-display);
+            font-size: 2.1rem;
+            color: var(--accent-gold);
+            text-shadow: 0 0 16px rgba(255, 209, 102, 0.35);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .intro-hero p {
+            color: var(--text-main);
+            font-size: 1.15rem;
+            max-width: 780px;
+            margin: 0 auto 1.6rem auto;
+        }
+
+        .intro-hero p strong {
+            color: var(--accent-pink);
+        }
+
+        .intro-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 0.85rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.25s ease;
+            border: 2px solid transparent;
+        }
+
+        .cta-primary {
+            background: linear-gradient(135deg, var(--accent-gold), #f59e0b);
+            color: #100e14;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 18px rgba(255, 209, 102, 0.35);
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 24px rgba(255, 209, 102, 0.6);
+        }
+
+        .cta-secondary {
+            background: rgba(255, 77, 166, 0.14);
+            color: var(--accent-pink);
+            border-color: var(--accent-pink);
+        }
+
+        .cta-secondary:hover {
+            background: var(--accent-pink);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.3rem;
+        }
+
+        @media (max-width: 860px) {
+            .intro-grid {
+                grid-template-columns: 1fr;
+            }
+            .intro-hero h1 {
+                font-size: 1.5rem;
+            }
+        }
+
+        .intro-box {
+            background: var(--bg-card);
+            border: 1px solid rgba(156, 163, 175, 0.22);
+            border-top: 4px solid var(--accent-purple);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        .intro-box.gold-top {
+            border-top-color: var(--accent-gold);
+        }
+
+        .intro-box.pink-top {
+            border-top-color: var(--accent-pink);
+        }
+
+        .intro-box h2 {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            color: var(--accent-gold);
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .intro-box.pink-top h2 {
+            color: var(--accent-pink);
+        }
+
+        .intro-box p {
+            color: var(--text-main);
+            font-size: 1.05rem;
+        }
+
+        /* TARJETAS DE PELÍCULAS Y CRÉDITOS */
+        .movie-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(156, 163, 175, 0.22);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+        }
+
+        .movie-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border-bottom: 1px solid rgba(157, 78, 221, 0.35);
+            padding-bottom: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .movie-title-group h2 {
+            font-family: var(--font-display);
+            font-size: 1.65rem;
+            color: var(--accent-gold);
+            letter-spacing: 1px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-top: 0.45rem;
+            letter-spacing: 1px;
+        }
+
+        .badge-released {
+            background: rgba(157, 78, 221, 0.18);
+            color: var(--accent-gold);
+            border: 1px solid var(--accent-purple);
+        }
+
+        .badge-upcoming {
+            background: rgba(255, 77, 166, 0.18);
+            color: var(--accent-pink);
+            border: 1px solid var(--accent-pink);
+        }
+
+        /* VALORACIÓN INTERACTIVA */
+        .rating-box {
+            background: var(--bg-panel);
+            padding: 0.8rem 1.2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 209, 102, 0.4);
+            text-align: right;
+        }
+
+        .rating-score {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+        }
+
+        .stars {
+            cursor: pointer;
+            font-size: 1.35rem;
+            color: #4b5563;
+            user-select: none;
+        }
+
+        .stars span.filled {
+            color: var(--accent-gold);
+            text-shadow: 0 0 8px rgba(255, 209, 102, 0.55);
+        }
+
+        .rating-label {
+            display: block;
+            font-size: 0.82rem;
+            color: var(--accent-gray);
+            margin-top: 0.2rem;
+        }
+
+        /* POSTER + VIDEO SHOWCASE */
+        .media-showcase {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 1.5rem;
+            align-items: stretch;
+            margin-bottom: 2rem;
+        }
+
+        .media-showcase.landscape-poster {
+            grid-template-columns: 1fr;
+        }
+
+        .poster-card {
+            background: var(--bg-panel);
+            border: 2px solid rgba(255, 77, 166, 0.4);
+            border-radius: 12px;
+            padding: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 22px rgba(255, 77, 166, 0.18);
+        }
+
+        .poster-card img {
+            width: 100%;
+            height: auto;
+            max-height: 460px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .media-showcase.landscape-poster .poster-card img {
+            max-height: 420px;
+            object-fit: contain;
+            background: #0b0910;
+        }
+
+        .poster-caption {
+            font-family: var(--font-display);
+            font-size: 0.72rem;
+            color: var(--accent-pink);
+            margin-top: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        /* REPRODUCTOR RESPONSIVE */
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            border: 2px solid rgba(157, 78, 221, 0.45);
+            background: #000;
+            align-self: center;
+            width: 100%;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* BLOQUES DE TEXTO: SINOPSIS Y RESUMEN */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 860px) {
+            .media-showcase {
+                grid-template-columns: 1fr;
+            }
+            .poster-card img {
+                max-width: 340px;
+            }
+            .media-showcase.landscape-poster .poster-card img {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .rating-box {
+                text-align: left;
+                width: 100%;
+            }
+        }
+
+        .info-block {
+            background: var(--bg-panel);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent-gold);
+        }
+
+        .info-block.summary-block {
+            border-left-color: var(--accent-purple);
+        }
+
+        .info-block.pink-goo-block {
+            border-left-color: var(--accent-pink);
+        }
+
+        .info-block h3 {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            margin-bottom: 0.85rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .info-block.pink-goo-block h3 {
+            color: var(--accent-pink);
+        }
+
+        .info-block p {
+            color: var(--text-main);
+            font-size: 1.06rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .info-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ESTILOS ESPECIALES PELÍCULA 3 */
+        .teaser-placeholder {
+            background: repeating-linear-gradient(
+                45deg,
+                #191622,
+                #191622 15px,
+                #242031 15px,
+                #242031 30px
+            );
+            border: 2px dashed var(--accent-pink);
+            border-radius: 12px;
+            padding: 2.8rem 1.5rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 320px;
+        }
+
+        .teaser-placeholder h3 {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            color: var(--accent-pink);
+            margin-bottom: 0.6rem;
+            letter-spacing: 1.5px;
+        }
+
+        .crucsar-quote {
+            margin: 2rem 0;
+            padding: 1.8rem;
+            background: linear-gradient(90deg, rgba(255, 77, 166, 0.16) 0%, rgba(25, 22, 34, 0.95) 100%);
+            border-left: 5px solid var(--accent-pink);
+            border-radius: 8px;
+            font-style: italic;
+        }
+
+        .crucsar-quote blockquote {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .crucsar-quote cite {
+            font-style: normal;
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        /* ENCUESTA INTERACTIVA */
+        .poll-container {
+            margin-top: 2.5rem;
+            background: linear-gradient(145deg, #211c2e, #15121e);
+            border: 1px solid rgba(255, 77, 166, 0.45);
+            border-radius: 14px;
+            padding: 2rem;
+            box-shadow: 0 0 30px rgba(157, 78, 221, 0.2);
+        }
+
+        .poll-container h3 {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            color: var(--accent-gold);
+        }
+
+        .poll-subtitle {
+            text-align: center;
+            color: var(--accent-gray);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .poll-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+        }
+
+        @media (max-width: 650px) {
+            .poll-options {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .poll-btn {
+            padding: 1.4rem;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+            font-weight: 700;
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            text-align: center;
+        }
+
+        .poll-btn.save-btn {
+            background: rgba(255, 209, 102, 0.12);
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        .poll-btn.save-btn:hover {
+            background: var(--accent-gold);
+            color: #100e14;
+            box-shadow: 0 0 20px rgba(255, 209, 102, 0.5);
+        }
+
+        .poll-btn.extinct-btn {
+            background: rgba(255, 77, 166, 0.12);
+            border-color: var(--accent-pink);
+            color: var(--accent-pink);
+        }
+
+        .poll-btn.extinct-btn:hover {
+            background: var(--accent-pink);
+            color: #fff;
+            box-shadow: 0 0 20px rgba(255, 77, 166, 0.5);
+        }
+
+        .poll-btn span.sub-opt {
+            font-family: var(--font-body);
+            font-size: 0.98rem;
+            font-weight: 600;
+            opacity: 0.92;
+        }
+
+        /* RESULTADOS DE LA ENCUESTA */
+        .poll-results {
+            margin-top: 1.5rem;
+        }
+
+        .result-bar-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            font-size: 1.05rem;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 22px;
+            background: #100e14;
+            border-radius: 11px;
+            overflow: hidden;
+            border: 1px solid rgba(156, 163, 175, 0.25);
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .fill-save {
+            background: linear-gradient(90deg, #f59e0b, var(--accent-gold));
+        }
+
+        .fill-extinct {
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-pink));
+        }
+
+        .vote-status {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.98rem;
+            color: var(--accent-gold);
+        }
+
+        /* SECCIÓN DE CRÉDITOS */
+        .credits-subsection-title {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            color: var(--accent-pink);
+            margin: 2rem 0 1.1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255, 77, 166, 0.35);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .credits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 1.1rem;
+        }
+
+        .credit-card {
+            background: var(--bg-panel);
+            border: 1px solid rgba(157, 78, 221, 0.3);
+            border-top: 3px solid var(--accent-gold);
+            border-radius: 10px;
+            padding: 1.2rem;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .credit-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-pink);
+        }
+
+        .credit-card.future-card {
+            border-top-color: var(--accent-pink);
+            background: linear-gradient(160deg, #242031, #1c1827);
+        }
+
+        .credit-name {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            color: var(--accent-gold);
+            margin-bottom: 0.45rem;
+        }
+
+        .credit-card.future-card .credit-name {
+            color: var(--accent-pink);
+        }
+
+        .credit-role {
+            color: var(--text-main);
+            font-size: 1rem;
+        }
+
+        .credit-role span {
+            color: var(--accent-gray);
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            color: var(--accent-gray);
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(157, 78, 221, 0.25);
+            margin-top: 4rem;
+        }
+
+        footer strong {
+            color: var(--accent-gold);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-wrap">
+            <img src="GCorp Icon.png" alt="Icono Gorilla Corp" class="brand-icon">
+            <div class="logo">GORILLA <span>CORP</span></div>
+        </div>
+        <nav>
+            <button class="nav-btn intro-btn active" onclick="showSection('intro', this)">Introducción</button>
+            <button class="nav-btn" onclick="showSection('movie1', this)">Película I</button>
+            <button class="nav-btn" onclick="showSection('movie2', this)">Película II</button>
+            <button class="nav-btn ep3-btn" onclick="showSection('movie3', this)">Película III</button>
+            <button class="nav-btn credits-btn" onclick="showSection('credits', this)">Créditos</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ==================== INTRODUCCIÓN ==================== -->
+        <section id="intro" class="page-section active">
+            <div class="intro-hero">
+                <span class="intro-tag">Archivo Oficial • Universo Gorilla Corp</span>
+                <h1>Bienvenido a Gorilla Corp</h1>
+                <p>Adéntrate en el universo cinematográfico creado por <strong>SandroVR</strong>: una saga nacida entre las profundidades de Ghost Reactor, los misterios del Pink Goo, las conspiraciones corporativas y batallas que amenazan el destino de Gorilla World.</p>
+                <div class="intro-actions">
+                    <button class="cta-btn cta-primary" onclick="jumpToSection('movie1')">Ver Película I</button>
+                    <button class="cta-btn cta-secondary" onclick="jumpToSection('movie3')">Ir a Película III y Encuesta</button>
+                </div>
+            </div>
+
+            <div class="intro-grid">
+                <div class="intro-box gold-top">
+                    <h2>¿Qué es esta web?</h2>
+                    <p>El portal central de la saga donde puedes ver las películas estrenadas, consultar sinopsis y resúmenes, puntuar cada entrega y seguir las novedades del rodaje de diciembre.</p>
+                </div>
+                <div class="intro-box">
+                    <h2>La Historia</h2>
+                    <p>Desde las primeras incursiones prohibidas bajo tierra y el regreso imposible de Adri hasta la amenaza cósmica de Nelson y Sagitarius A*, cada entrega eleva el misterio y el peligro.</p>
+                </div>
+                <div class="intro-box pink-top">
+                    <h2>Participa en el Final</h2>
+                    <p>En la sección de la tercera película podrás emitir tu voto real sobre el futuro de Gorilla World y conocer a todo el equipo y reparto en la pestaña de Créditos.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PELÍCULA 1 ==================== -->
+        <section id="movie1" class="page-section">
+            <div class="movie-card">
+                <div class="movie-header">
+                    <div class="movie-title-group">
+                        <h2>Gorilla Corp: La Película</h2>
+                        <span class="badge badge-released">Estrenada • Agosto 2025</span>
+                    </div>
+                    <div class="rating-box">
+                        <div class="rating-score" id="score-m1">4.8 / 5</div>
+                        <div class="stars" data-movie="m1">
+                            <span class="filled" data-val="1">★</span>
+                            <span class="filled" data-val="2">★</span>
+                            <span class="filled" data-val="3">★</span>
+                            <span class="filled" data-val="4">★</span>
+                            <span class="filled" data-val="5">★</span>
+                        </div>
+                        <span class="rating-label" id="label-m1">Haz clic para valorar</span>
+                    </div>
+                </div>
+
+                <div class="media-showcase">
+                    <div class="poster-card">
+                        <img src="Imagen_de_WhatsApp_2025-08-10_a_las_15.47.21_e06e7651.jpg" alt="Póster Oficial Gorilla Corp 1">
+                        <span class="poster-caption">Póster Oficial • Entrega I</span>
+                    </div>
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/L8QGQyZGV9k" title="Gorilla Corp (La pelicula)" allowfullscreen></iframe>
+                    </div>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-block">
+                        <h3>Sinopsis</h3>
+                        <p>A pesar de las estrictas advertencias de su padre sobre no acercarse jamás al ascensor del reactor, SandroVR decide ignorar el peligro. Tras extrañas noticias sobre incidentes en Gorilla Corp, reúne a sus amigos para descender a las profundidades prohibidas de Ghost Reactor.</p>
+                        <p>Lo que comienza como una exploración juvenil se convierte en una pesadilla de supervivencia entre aguas tóxicas, entidades hostiles y secretos familiares enterrados bajo tierra.</p>
+                    </div>
+                    <div class="info-block summary-block">
+                        <h3>Resumen de la Trama</h3>
+                        <p>SandroVR, junto a Mr. Coquito, Candy, Adri y Axo, logra infiltrarse en las instalaciones subterráneas de Gorilla Corp. Allí descubren que los trabajadores desaparecidos ahora vagan como fantasmas y que la única forma de sobrevivir es recolectando orbes de energía antes de que salte la alarma.</p>
+                        <p>Cuando se desata una tormenta mortal en el complejo, el grupo lucha por alcanzar el búnker de extracción, sufriendo la trágica pérdida de Adri y Axo. Sin embargo, tras el funeral, Sandro descubre una tumba cubierta de slime que oculta algo que nunca debió ser encontrado.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PELÍCULA 2 ==================== -->
+        <section id="movie2" class="page-section">
+            <div class="movie-card">
+                <div class="movie-header">
+                    <div class="movie-title-group">
+                        <h2>Gorilla Corp 2</h2>
+                        <span class="badge badge-released">Estrenada • Septiembre 2026</span>
+                    </div>
+                    <div class="rating-box">
+                        <div class="rating-score" id="score-m2">4.9 / 5</div>
+                        <div class="stars" data-movie="m2">
+                            <span class="filled" data-val="1">★</span>
+                            <span class="filled" data-val="2">★</span>
+                            <span class="filled" data-val="3">★</span>
+                            <span class="filled" data-val="4">★</span>
+                            <span class="filled" data-val="5">★</span>
+                        </div>
+                        <span class="rating-label" id="label-m2">Haz clic para valorar</span>
+                    </div>
+                </div>
+
+                <div class="media-showcase landscape-poster">
+                    <div class="poster-card">
+                        <img src="529A8D97-EF49-4386-B118-F7996F13C4A2.png" alt="Póster Oficial Gorilla Corp 2">
+                        <span class="poster-caption">Póster Oficial • Entrega II</span>
+                    </div>
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/lSlo91QgPx4" title="GORILLA CORP 2" allowfullscreen></iframe>
+                    </div>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-block">
+                        <h3>Sinopsis</h3>
+                        <p>Un año después de la tragedia en Ghost Reactor, SandroVR intenta llevar una vida normal hasta que recibe una carta imposible: Adri sigue vivo y ha descubierto nuevos niveles ocultos en el ascensor.</p>
+                        <p>Con Gorilla Corp reabriendo sus puertas bajo fuerte vigilancia y preparando una misteriosa expedición a la Luna, el equipo deberá infiltrarse de nuevo y descender más profundo que nunca.</p>
+                    </div>
+                    <div class="info-block summary-block">
+                        <h3>Resumen de la Trama</h3>
+                        <p>Tras reencontrarse con Adri en Beach, Sandro organiza una operación de infiltración disfrazando a sus aliados de guardias para distraer la seguridad de Gorilla Corp. El equipo desciende a los niveles más profundos del subsuelo, enfrentándose a hordas de criaturas, recuperando orbes y derrotando a una monstruosidad colosal en las profundidades.</p>
+                        <p>Tras escapar por los pelos antes de que el complejo explote, las noticias revelan el verdadero objetivo de la corporación: el espacio exterior. Con los altos mandos de Gorilla Corp rastreando cada uno de sus pasos, Sandro y su equipo emprenden un viaje fuera de este mundo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PELÍCULA 3 ==================== -->
+        <section id="movie3" class="page-section">
+            <div class="movie-card">
+                <div class="movie-header">
+                    <div class="movie-title-group">
+                        <h2>Gorilla Corp 3: El Fin de un Mundo</h2>
+                        <span class="badge badge-upcoming">En Producción • Rodaje en Diciembre</span>
+                    </div>
+                    <div class="rating-box">
+                        <div class="rating-score" id="score-m3">HYPE 5.0</div>
+                        <div class="stars" data-movie="m3">
+                            <span class="filled" data-val="1">★</span>
+                            <span class="filled" data-val="2">★</span>
+                            <span class="filled" data-val="3">★</span>
+                            <span class="filled" data-val="4">★</span>
+                            <span class="filled" data-val="5">★</span>
+                        </div>
+                        <span class="rating-label" id="label-m3">Valora tu expectativa</span>
+                    </div>
+                </div>
+
+                <div class="media-showcase">
+                    <div class="poster-card">
+                        <img src="POSTER_GCORP_3.png" alt="Póster Oficial Gorilla Corp 3">
+                        <span class="poster-caption">Póster Oficial • Entrega III</span>
+                    </div>
+                    <div class="teaser-placeholder">
+                        <h3>[ SEÑAL EN PRODUCCIÓN - ESTRENO PRÓXIMAMENTE ]</h3>
+                        <p style="color: var(--accent-gray); max-width: 540px; margin: 0 auto;">
+                            El rodaje oficial comienza este <strong style="color: var(--accent-gold);">diciembre</strong>. El archivo de vídeo se desbloqueará aquí en cuanto finalice la misión.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-block pink-goo-block">
+                        <h3>Sinopsis</h3>
+                        <p>Cuando Sandro, Candy, Axolight, Adri y NotHappy descubren que la malvada organización Gorilla Corp se dirige al centro de la Vía Láctea, emprenden un viaje desesperado hacia el espacio. El plan de su líder, Nelson, es catastrófico: utilizar el agujero negro Sagitarius A* para destruir su hogar, Gorilla World.</p>
+                        <p>Atrapados en planetas desconocidos, rodeados de peligros cósmicos y enfrentándose a enemigos implacables a bordo del Pentágono del Juicio Final, los cinco amigos deberán arriesgarlo todo para detener el fin de su mundo. Pero en el espacio, incluso si logran sobrevivir a la batalla final, una amenaza aún mayor podría estar a punto de caer sobre ellos...</p>
+                    </div>
+                    <div class="info-block summary-block">
+                        <h3>Avance del Desenlace (Spoiler Alert)</h3>
+                        <p>Tras haber logrado salvar Gorilla World, un asteroide alienígena se estrella brutalmente en City, arrasando y destruyendo Gorilla World casi por completo. La criatura alienígena que viaja en su interior intenta irrumpir en City, pero al no lograr franquear la entrada, opta por enterrarse profundamente bajo el suelo.</p>
+                        <p>En medio de un mundo agonizante y casi muerto, reaparece <strong style="color: var(--accent-gold);">Crucsar</strong> (personaje clave de la 1ª película). Tras mantener una tensa conversación con los supervivientes, sentencia el destino de todos con un ultimátum final.</p>
+                    </div>
+                </div>
+
+                <div class="crucsar-quote">
+                    <blockquote>«Solo podéis hacer una cosa; o os enfrentáis contra ese bicho, o esperáis hasta la extinción total.»</blockquote>
+                    <cite>— CRUCSAR (Gorilla Corp 3)</cite>
+                </div>
+
+                <!-- ENCUESTA CON VOTOS REALES (JSONBIN.IO) -->
+                <div class="poll-container">
+                    <h3>DECIDE EL DESTINO DE GORILLA WORLD</h3>
+                    <p class="poll-subtitle">Recuento en tiempo real de los votos de la comunidad.</p>
+
+                    <div class="poll-options" id="poll-buttons">
+                        <button class="poll-btn save-btn" onclick="castRealVote('save')">
+                            🛡️ SALVAR GORILLA WORLD
+                            <span class="sub-opt">Bajar al subsuelo y enfrentarse al alien</span>
+                        </button>
+                        <button class="poll-btn extinct-btn" onclick="castRealVote('extinct')">
+                            ☄️ EXTINCIÓN DEL PLANETA
+                            <span class="sub-opt">Aceptar el final y esperar la caída total</span>
+                        </button>
+                    </div>
+
+                    <div class="poll-results" id="poll-results">
+                        <div class="result-bar-group">
+                            <div class="result-header">
+                                <span style="color: var(--accent-gold);">🛡️ Salvar Gorilla World</span>
+                                <span id="pct-save">0% (0 votos)</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill fill-save" id="bar-save"></div>
+                            </div>
+                        </div>
+
+                        <div class="result-bar-group">
+                            <div class="result-header">
+                                <span style="color: var(--accent-pink);">☄️ Extinción del Planeta</span>
+                                <span id="pct-extinct">0% (0 votos)</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill fill-extinct" id="bar-extinct"></div>
+                            </div>
+                        </div>
+
+                        <div class="vote-status">
+                            <p id="user-vote-msg">Cargando votos reales...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CRÉDITOS ==================== -->
+        <section id="credits" class="page-section">
+            <div class="movie-card">
+                <div class="movie-header">
+                    <div class="movie-title-group">
+                        <h2>Créditos Oficiales de la Saga</h2>
+                        <span class="badge badge-released">Equipo Creativo y Reparto • Gorilla Corp</span>
+                    </div>
+                </div>
+
+                <h3 class="credits-subsection-title">Equipo Principal y Reparto</h3>
+                <div class="credits-grid">
+                    <div class="credit-card">
+                        <div class="credit-name">SandroVR</div>
+                        <div class="credit-role">Creador de la saga Gorilla Corp, Músico, Editor, Grabador, Actor <span>(Rol: protagonista)</span> y Guionista</div>
+                    </div>
+                    <div class="credit-card">
+                        <div class="credit-name">AdriVR</div>
+                        <div class="credit-role">Diseñador de los posters y actor <span>(Roles: Amigo de Sandro, Raúl (el reportero de noticias), el hombre del funeral de la primera entrega y el loco de la primera entrega)</span></div>
+                    </div>
+                    <div class="credit-card">
+                        <div class="credit-name">Retro</div>
+                        <div class="credit-role">Creador de la idea de la saga y actor <span>(Rol: Amigo canario de Sandro)</span></div>
+                    </div>
+                    <div class="credit-card">
+                        <div class="credit-name">CandyGT</div>
+                        <div class="credit-role">Actriz <span>(Rol: Mejor amiga de Sandro)</span></div>
+                    </div>
+                    <div class="credit-card">
+                        <div class="credit-name">Rosquilla</div>
+                        <div class="credit-role">Actor <span>(Roles: Reportador de noticias y acompañante a Gorilla Corp)</span></div>
+                    </div>
+                    <div class="credit-card">
+                        <div class="credit-name">CrucsarVR</div>
+                        <div class="credit-role">Actor <span>(Roles: Padre de Sandro y uno de los primeros en investigar Gorilla Corp)</span></div>
+                    </div>
+                    <div class="credit-card">
+                        <div class="credit-name">FantasmitaVR</div>
+                        <div class="credit-role">Actor <span>(Roles: Acompañante de Sandro a Gorilla Corp y uno de los primeros en entrar a Gorilla Corp)</span></div>
+                    </div>
+                    <div class="credit-card">
+                        <div class="credit-name">AxolightVR</div>
+                        <div class="credit-role">Actor <span>(Rol: Amigo de Sandro)</span></div>
+                    </div>
+                    <div class="credit-card">
+                        <div class="credit-name">OceanVR</div>
+                        <div class="credit-role">Actor <span>(Rol: Amigo de Sandro)</span></div>
+                    </div>
+                    <div class="credit-card">
+                        <div class="credit-name">Mr. Coquito VR</div>
+                        <div class="credit-role">Actor <span>(Rol: Amigo de Sandro y muerto viviente)</span></div>
+                    </div>
+                    <div class="credit-card">
+                        <div class="credit-name">Davidtrix</div>
+                        <div class="credit-role">Actor <span>(Rol: Guardia de Gorilla Corp)</span></div>
+                    </div>
+                    <div class="credit-card">
+                        <div class="credit-name">Vexel</div>
+                        <div class="credit-role">Creador del primer teaser tráiler de Gorilla Corp 2, Grabador, editor y Actor <span>(Roles: Cartero, Amigo de Sandro y distractor)</span></div>
+                    </div>
+                    <div class="credit-card">
+                        <div class="credit-name">ChagoteeVR</div>
+                        <div class="credit-role">Actor <span>(Roles: NPC y amigo de Sandro)</span></div>
+                    </div>
+                    <div class="credit-card">
+                        <div class="credit-name">TortillaVR</div>
+                        <div class="credit-role">Actor <span>(Roles: Amigo de Sandro y Nelson (El jefe supremo de Gorilla Corp))</span></div>
+                    </div>
+                    <div class="credit-card">
+                        <div class="credit-name">Nex0</div>
+                        <div class="credit-role">Actor <span>(Rol: Amigo de Sandro)</span></div>
+                    </div>
+                    <div class="credit-card">
+                        <div class="credit-name">NotHappy</div>
+                        <div class="credit-role">Actriz <span>(Rol: Acompañante a Gorilla Corp)</span></div>
+                    </div>
+                    <div class="credit-card">
+                        <div class="credit-name">ZapasVR</div>
+                        <div class="credit-role">Actor <span>(Rol: Guarda principal de Gorilla Corp)</span></div>
+                    </div>
+                </div>
+
+                <h3 class="credits-subsection-title">Futuros actores con sus roles</h3>
+                <div class="credits-grid">
+                    <div class="credit-card future-card">
+                        <div class="credit-name">Cintax</div>
+                        <div class="credit-role">Guardía de Gorilla Corp y Navegante de la nave</div>
+                    </div>
+                    <div class="credit-card future-card">
+                        <div class="credit-name">M0m0YT</div>
+                        <div class="credit-role">Guardía de Gorilla Corp</div>
+                    </div>
+                    <div class="credit-card future-card">
+                        <div class="credit-name">Yuben</div>
+                        <div class="credit-role">Guardía de Gorilla Corp</div>
+                    </div>
+                    <div class="credit-card future-card">
+                        <div class="credit-name">DoraemonVR</div>
+                        <div class="credit-role">Astronauta habitante de la luna</div>
+                    </div>
+                    <div class="credit-card future-card">
+                        <div class="credit-name">AxelVR</div>
+                        <div class="credit-role">Guardia de Gorilla Corp</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Saga Gorilla Corp • Creado por <strong>SandroVR</strong>. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // 1. NAVEGACIÓN ENTRE SECCIONES
+        function showSection(sectionId, btnElement) {
+            document.querySelectorAll('.page-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            document.getElementById(sectionId).classList.add('active');
+            if (btnElement) {
+                btnElement.classList.add('active');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function jumpToSection(sectionId) {
+            const targetBtn = document.querySelector(`.nav-btn[onclick*="'${sectionId}'"]`);
+            showSection(sectionId, targetBtn);
+        }
+
+        // 2. SISTEMA DE VALORACIÓN POR ESTRELLAS
+        document.querySelectorAll('.stars').forEach(starContainer => {
+            const movieKey = starContainer.getAttribute('data-movie');
+            const stars = starContainer.querySelectorAll('span');
+
+            const savedRating = localStorage.getItem('rating_' + movieKey);
+            if (savedRating) {
+                updateStarsUI(movieKey, parseInt(savedRating), true);
+            }
+
+            stars.forEach(star => {
+                star.addEventListener('click', () => {
+                    const val = parseInt(star.getAttribute('data-val'));
+                    localStorage.setItem('rating_' + movieKey, val);
+                    updateStarsUI(movieKey, val, true);
+                });
+            });
+        });
+
+        function updateStarsUI(movieKey, rating, userVoted) {
+            const container = document.querySelector(`.stars[data-movie="${movieKey}"]`);
+            const stars = container.querySelectorAll('span');
+            stars.forEach(s => {
+                const sVal = parseInt(s.getAttribute('data-val'));
+                if (sVal <= rating) {
+                    s.classList.add('filled');
+                } else {
+                    s.classList.remove('filled');
+                }
+            });
+
+            if (userVoted) {
+                document.getElementById(`score-${movieKey}`).textContent = `${rating}.0 / 5`;
+                document.getElementById(`label-${movieKey}`).textContent = `¡Gracias por tu valoración!`;
+            }
+        }
+
+        // 3. ENCUESTA CON VOTOS REALES (JSONBIN.IO)
+        const BIN_ID = "6b06c4d0ac6210605aa3223d";
+        const API_KEY = "$2a$10$Qd7uvMevga8JZuquxFrEvu0s1jqY5n7/cSxAiSHvGX/islsbfdj8O";
+        const DB_URL = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
+
+        async function fetchRealVotes() {
+            try {
+                const res = await fetch(`${DB_URL}/latest`, {
+                    headers: { "X-Master-Key": API_KEY }
+                });
+                const json = await res.json();
+                const data = json.record || { save: 0, extinct: 0 };
+                updatePollUI({
+                    save: Number(data.save) || 0,
+                    extinct: Number(data.extinct) || 0
+                });
+            } catch (err) {
+                document.getElementById("user-vote-msg").textContent =
+                    "No se pudo conectar con JSONBin.";
+            }
+        }
+
+        async function castRealVote(choice) {
+            if (localStorage.getItem("gc3_real_voted")) {
+                document.getElementById("user-vote-msg").textContent =
+                    "Ya has emitido tu voto en este dispositivo.";
+                return;
+            }
+
+            try {
+                const res = await fetch(`${DB_URL}/latest`, {
+                    headers: { "X-Master-Key": API_KEY }
+                });
+                const json = await res.json();
+                const current = json.record || { save: 0, extinct: 0 };
+
+                const updated = {
+                    save: (Number(current.save) || 0) + (choice === "save" ? 1 : 0),
+                    extinct: (Number(current.extinct) || 0) + (choice === "extinct" ? 1 : 0)
+                };
+
+                await fetch(DB_URL, {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-Master-Key": API_KEY
+                    },
+                    body: JSON.stringify(updated)
+                });
+
+                localStorage.setItem("gc3_real_voted", choice);
+                updatePollUI(updated);
+            } catch (err) {
+                document.getElementById("user-vote-msg").textContent =
+                    "Error al registrar el voto en JSONBin.";
+            }
+        }
+
+        function updatePollUI(counts) {
+            const total = counts.save + counts.extinct;
+            const savePct = total > 0 ? Math.round((counts.save / total) * 100) : 0;
+            const extinctPct = total > 0 ? 100 - savePct : 0;
+
+            document.getElementById("pct-save").textContent = `${savePct}% (${counts.save} votos)`;
+            document.getElementById("pct-extinct").textContent = `${extinctPct}% (${counts.extinct} votos)`;
+            document.getElementById("bar-save").style.width = `${savePct}%`;
+            document.getElementById("bar-extinct").style.width = `${extinctPct}%`;
+
+            const existingVote = localStorage.getItem("gc3_real_voted");
+            if (existingVote) {
+                document.getElementById("user-vote-msg").textContent =
+                    `Total de votos reales: ${total}. Tu voto: ${existingVote === "save" ? "Salvar Gorilla World" : "Extinción del planeta"}.`;
+            } else {
+                document.getElementById("user-vote-msg").textContent =
+                    `Total de votos reales: ${total}. Elige una opción para votar.`;
+            }
+        }
+
+        fetchRealVotes();
+    </script>
+</body>
+</html>
